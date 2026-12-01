@@ -1,0 +1,20 @@
+i1
+Ints
+Count By
+    Using: (x) -> x
+Sort By
+    Using: (x) -> item(x, 1)
+Part "1":
+    Map Each
+        Using: (x) -> item(x, 0)
+    Select Top 3
+    Product
+    stdout
+Part "2":
+    Sort By, Descending
+        Using: (x) -> item(x, 1)
+    Map Each
+        Using: (x) -> item(x, 0)
+    Select Top 3
+    Product
+    stdout
