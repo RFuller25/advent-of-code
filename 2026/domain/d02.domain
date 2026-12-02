@@ -1,0 +1,25 @@
+i2
+Split ""
+Cursed Object: distance as 0
+Cursed Object: l as "r"
+Cursed Object: i as 0
+
+Part "1":
+    While
+        Using: (x) -> length(x) > i
+        Apply
+            Using: (x) -> x also distance := distance + ((indexof("roygbv", item(x, i)) - indexof("roygbv", l) + 5) % 6) + 1, l := item(x, i), i := i + 1
+    Apply
+        Using: (x) -> distance
+    stdout
+
+Part "2":
+    Sort By
+        Using: (x) -> if x = "r" then 0 else 6 - indexof("roygbv", x)
+    While
+        Using: (x) -> length(x) > i
+        Apply
+            Using: (x) -> x also distance := distance + ((indexof("roygbv", item(x, i)) - indexof("roygbv", l) + 5) % 6) + 1, l := item(x, i), i := i + 1
+    Apply
+        Using: (x) -> distance
+    stdout
