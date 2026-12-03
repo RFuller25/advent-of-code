@@ -1,0 +1,66 @@
+i3
+Lines
+Cursed Object: g Of
+    Convert To Grid
+Split Each ""
+Cursed Object: maxx Of (x) -> length(x)
+Cursed Object: maxy Of (x) -> length(item(x, 0))
+
+Cursed Object: squares as 0
+Part "1":
+    Cursed Object: ix as 0
+    Cursed Object: iy as 0
+    Cursed Object: jx as 1
+    Cursed Object: jy as 1
+    Cursed Object: done as 0
+
+    While
+        Using: (x) -> ix < maxx - 1
+        Apply
+            Using: (x) -> x also if jx < maxx and jy < maxy and at(g, ix, iy) = "#" and at(g, jx, jy) = "#" and at(g, ix, jy) = "#" and at(g, jx, iy) = "#"
+                then squares := squares + 1 else 0,
+                jx := jx + 1,
+                jy := jy + 1,
+                done := if jx >= maxx or jy >= maxy then 1 else 0,
+                if done = 1 then iy := iy + 1 else 0,
+                if iy >= maxy - 1 then ix := ix + 1 else 0,
+                if iy >= maxy - 1 then iy := 0 else 0,
+                if done = 1 then jx := ix + 1 else 0,
+                if done = 1 then jy := iy + 1 else 0
+
+    Apply
+        Using: (x) -> squares
+    stdout
+
+Part "2":
+    Cursed Tool: ix as 0
+    Cursed Tool: iy as 0
+    Cursed Tool: jx as 1
+    Cursed Tool: jy as 1
+    Cursed Tool: done as 0
+    Cursed Object: offset as 0
+    Cursed Object: shift_offset as 0
+
+    While
+        Using: (x) -> ix < maxx - 1
+        Apply
+            Using: (x) -> x also if jx < maxx and jy < maxy and at(g, ix, iy + offset) = "#"
+                and at(g, jx, jy - offset) = "#"
+                and at(g, ix + offset, jy) = "#"
+                and at(g, jx - offset, iy) = "#"
+                then squares := squares + 1 else 0,
+                offset := offset + 1,
+                if offset >= jx - ix then (offset := 0) + (shift_offset := 1)  else 0,
+                if shift_offset = 1 then jx := jx + 1 else 0,
+                if shift_offset = 1 then jy := jy + 1 else 0,
+                if shift_offset = 1 then done := if jx >= maxx or jy >= maxy then 1 else 0 else 0,
+                if shift_offset = 1 then if done = 1 then iy := iy + 1 else 0 else 0,
+                if shift_offset = 1 then if iy >= maxy - 1 then ix := ix + 1 else 0 else 0,
+                if shift_offset = 1 then if iy >= maxy - 1 then iy := 0 else 0 else 0,
+                if shift_offset = 1 then if done = 1 then jx := ix + 1 else 0 else 0,
+                if shift_offset = 1 then if done = 1 then jy := iy + 1 else 0 else 0,
+                if shift_offset = 1 then shift_offset := 0 else 0
+
+    Apply
+        Using: (x) -> squares
+    stdout
