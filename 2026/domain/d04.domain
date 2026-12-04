@@ -7,17 +7,18 @@ Shikigami "Score"
     Cursed Object: solved as 0
     While
         Using: (x) ->  solved = 0
-        Window
+        Apply
+            Using: (x) -> if length(x) % i = 0 then x else concat(x, fill(i - (length(x) % i), "?"))
+        Chunk
             Size: (x) -> i
-            Step: (x) -> i
-        Domain Expansion: All Pairs
-            Mode: Any
-            
-            Range
-                Low: 0
-                High: (a, b) -> length(a)
-            Any
-                Using: (a, b) -> (item(item(zipped_pair, 0), x) = item(item(zipped_pair, 1), x)) or item(item(zipped_pair, 0), x) = "?" or item(item(zipped_pair, 1), x) = "?"
+        Transpose
+        Map Each
+            Filter
+                Using: (x) -> ikke x = "?"
+            Unique
+            Count
+        All
+            Using: (x) -> x <= 1
         Apply
             Using: (x) -> if x then solved := i else 0
         Apply
@@ -36,5 +37,5 @@ Part "1":
 Part "2":
     Apply
         Using: (x) -> replace(x, "\n", "")
-
+    Score
     stdout
