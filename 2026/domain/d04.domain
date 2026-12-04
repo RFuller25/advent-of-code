@@ -1,32 +1,40 @@
 i4
-Lines
+
+Shikigami "Score"
+    Split ""
+    Cursed Object: s Of Itself
+    Cursed Object: i as 1
+    Cursed Object: solved as 0
+    While
+        Using: (x) ->  solved = 0
+        Window
+            Size: (x) -> i
+            Step: (x) -> i
+        Domain Expansion: All Pairs
+            Mode: Any
+            
+            Range
+                Low: 0
+                High: (a, b) -> length(a)
+            Any
+                Using: (a, b) -> (item(item(zipped_pair, 0), x) = item(item(zipped_pair, 1), x)) or item(item(zipped_pair, 0), x) = "?" or item(item(zipped_pair, 1), x) = "?"
+        Apply
+            Using: (x) -> if x then solved := i else 0
+        Apply
+            Using: (x) -> s also i := i + 1
+
+    Apply
+        Using: (x) -> solved
 
 Part "1":
-    Cursed Object: bar_count as 0
+    Lines
     Map Each
-        Domain Expansion: Python : Text -> Int
-            import sys
-
-            def bad_pad_right(width, pad_str):
-                lt = width
-                lp = len(pad_str)
-                mt = (lt // lp) + 1
-                return pad_str * mt
-
-            def is_appropriate_substring(s, substring) -> bool:
-                return bad_pad_right(len(s), substring).find(s) != -1
-
-            def c(s):
-                if all(x == "?" for x in s):
-                    return 1
-                if s.find("?") != -1:
-                    return 0
-                for i in range(1, len(s) + 1):
-                    if is_appropriate_substring(s, s[:i]):
-                        return i
-                return -1
-            print(c(sys.stdin.read().strip()))
-        stdout
-            
+        Score
     Sum
+    stdout
+
+Part "2":
+    Apply
+        Using: (x) -> replace(x, "\n", "")
+
     stdout
