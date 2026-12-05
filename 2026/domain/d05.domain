@@ -1,0 +1,51 @@
+i5
+Part "1":
+    Apply
+        Using: (s) -> s + " [] " + s + " [] " + s + " []"
+    Split " "
+    Domain Expansion: Combinations 3
+        Mode: Map
+        Using: (a, b, c) -> list(a, b, c)
+    Map Each
+        Fold
+            Seed: "0"
+            Using: (acc, x) -> consider replace_str as replace(replace(replace(x, "->", ""), "[", ""), "]", "") in
+                            if contains(x, "*") then totext(toint(acc) * toint(replace(replace(x, "[*", ""), "]", ""))) else
+                            if contains(x, "/") then totext(toint(acc) / toint(replace(replace(x, "[/", ""), "]", ""))) else
+                            if contains(x, "->") then replace(acc, slice(replace_str, 0, 1), slice(replace_str, 1, 2)) else
+                            if contains(x, "oct") then tobase(toint(acc), 8) else
+                            if contains(x, "bksp") then (if length(acc) <= 1 then "0" else slice(acc, 0, length(acc) - 1)) else
+                            acc + replace(replace(x, "[", ""), "]", "")
+        Apply
+            Using: (x) -> if x = "" then 0 else toint(x)
+    Unique
+    Sum
+    stdout
+Part "2":
+    Split " "
+    Cursed Object: buttons Of Itself
+    Apply
+        Using: (x) -> "0"
+    Domain Expansion: Explore
+        Mode: Collect
+        Cursed Object: acc Of Itself
+        Apply
+            Using: (x) -> buttons
+        Map Each
+            Apply
+                Using: (x) ->  
+                                consider replace_str as replace(replace(replace(x, "->", ""), "[", ""), "]", "") in
+                                if contains(x, "*") then totext(toint(acc) * toint(replace(replace(x, "[*", ""), "]", ""))) else
+                                if contains(x, "/") then totext(toint(acc) / toint(replace(replace(x, "[/", ""), "]", ""))) else
+                                if contains(x, "->") then replace(acc, slice(replace_str, 0, 1), slice(replace_str, 1, 2)) else
+                                if contains(x, "oct") then tobase(toint(acc), 8) else
+                                if contains(x, "bksp") then (if length(acc) <= 1 then "0" else slice(acc, 0, length(acc) - 1)) else
+                                acc + replace(replace(x, "[", ""), "]", "")
+            Apply
+                Using: (x) -> if length(x) > 4 then acc else x
+    Map Each
+        Apply
+            Using: (x) -> if x = "" then 0 else toint(x)
+    Unique
+    Sum
+    stdout
