@@ -6,7 +6,7 @@ Shikigami "Score"
     Cursed Object: i as 1
     Cursed Object: solved as 0
     While
-        Using: (x) ->  solved = 0
+        Using: (x) -> solved = 0
         Apply
             Using: (x) -> if length(x) % i = 0 then x else concat(x, fill(i - (length(x) % i), "?"))
         Chunk

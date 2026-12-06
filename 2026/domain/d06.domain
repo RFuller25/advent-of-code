@@ -1,0 +1,52 @@
+i6
+Lines
+Match Pattern
+    Using: "{a:int}-{ns:int+ sep=\",\"}"
+Map Each
+    Using: (x) -> tuple(x.a, x.ns)
+Convert To Map
+Convert To Graph
+    Mode: Undirected
+Part "1":
+    While
+        Using: (x) -> size(x) > 4 technically i really hope these graphs are square
+        Apply
+            Consider g Of Itself
+            Consider n Of
+                Apply
+                    Using: (x) -> nodes(x)
+                Filter
+                    Using: (x) -> degree(g, x) > 3
+            Using: (x) -> subgraph(x, n)
+    stdout
+
+Part "2":
+    Cursed Object: g Of Itself
+
+    Apply
+        Consider d1 Of
+            Domain Expansion: BFS
+                Start: 1
+            Cursed Technique: Apply
+                Using: (x) -> get(x, 2026)
+        Consider d2 Of
+            Domain Expansion: BFS
+                Start: 2
+            Cursed Technique: Apply
+                Using: (x) -> get(x, 2026)
+        Consider d3 Of
+            Domain Expansion: BFS
+                Start: 3
+            Cursed Technique: Apply
+                Using: (x) -> get(x, 2026)
+        Using: (g) -> list(d1, d2, d3)
+    Cursed Object: ds Of Itself
+    Apply
+        Using: (x) -> fill(100, fill(100, "."))
+    Convert To Grid
+    Find Cells
+        Using: (x) -> x = "."
+    Filter
+        Using: (x) -> manhattan(x, tuple(47, 30)) = item(ds, 0) and manhattan(x, tuple(29, 59)) = item(ds, 1) and manhattan(x, tuple(56, 35)) = item(ds, 2)
+
+    stdout
