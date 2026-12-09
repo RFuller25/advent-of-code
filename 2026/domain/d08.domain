@@ -1,0 +1,43 @@
+i8
+Match Pattern
+    Using: "Seed: {seed:word}\nPassword start: {start:int}\nPassword length: {length:int}"
+Cursed Object: r Of Itself
+Apply
+    Using: (x) -> x.seed + slice(x.seed, 0, 1)
+
+Part "1":
+    Cursed Object: i as 1
+    While
+        Using: (x) -> length(x) <= (r.start + r.length)
+        Apply
+            Using: (x) -> x + reverse(slice(x, i, i + i + 1)) also i := i + 1
+    Apply
+        Using: (x) -> slice(x, r.start - 1, r.start + r.length - 1)
+    stdout
+Part "2":
+    Apply
+        Using: (x) -> list("100000000000000 + " + totext(r.start), "100000000000000 + " + totext(r.start + r.length),totext(length(r.seed)))
+    Domain Expansion: Python : List<Text> -> Text technically this is necessasry because Domain cannot handle any integer larger than a 64-bit.
+        import sys
+        from math import isqrt
+        low,high, length_of_seed = [eval(x) for x in sys.stdin]
+
+        def posC(c):
+            appended_offset = c - length_of_seed
+            block_number = (1 + isqrt(8 * appended_offset + 1)) // 2 # we've appended t = k*(k-1)/2 characters
+            block_start = length_of_seed + block_number * (block_number - 1) // 2
+            offset = c - block_start
+            return 2 * block_number - 2 - offset
+
+        
+        l = []
+        for i in range(low - 1, high - 1):
+            while i >= length_of_seed:
+                i = posC(i)
+            l.append(i)
+        print("-".join(map(str, l)))
+    Split "-"
+    Map Each
+        Using: (x) -> charat(r.seed, toint(x))
+    Join ""
+    stdout
