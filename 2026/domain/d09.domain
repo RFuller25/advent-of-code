@@ -1,0 +1,26 @@
+i9
+Shikigami "Score Microchip" : Grid<Text> -> Int
+    Map Cells
+        Using: (x, r, c) -> consider y as at(x, r, c) in
+                            consider char_score as if y = "|" then 2 else if y = "-" then 3 
+                            else if y = "F" then 5 else if y = "7" then 7 
+                            else if y = "L" then 11 else if y = "J" then 13 else 0 in
+                            char_score * (1 + (r) + (c * 1000))
+    Convert To Rows
+    Flatten
+    Sum
+
+Shikigami "Is Fixed" : Grid<Text> -> Tuple<Int, Int>
+
+
+Shikigami "Fix Microchip" : Grid<Text> -> Grid<Text>
+    Simple Domain: Iterate Until Fixed Point
+        Find Cells
+            Using: (x) -> 1 = 1
+        
+
+Lines
+Convert To Grid
+Fix Microchip
+Score Microchip
+stdout
