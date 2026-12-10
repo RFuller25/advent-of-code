@@ -1,0 +1,70 @@
+i10
+Split "\n\n"
+Part "1":
+    Map Each
+        Lines
+        Convert To Grid
+        Cursed Object: g Of Itself
+        Find Cells
+            Using: (x) -> x = "S"
+        Cursed Object: ss Of Itself
+        Apply
+            Using: (x) -> g
+        Find Cells
+            Using: (x) -> x = "@"
+        Map Each
+            Cursed Object: c Of Itself
+            Apply
+                Using: (x) -> g
+            BFS
+                Row: (x) -> prow(c)
+                Col: (x) -> pcol(c)
+                Using: (x) -> x = "." or x = "@" or x = "S"
+            Cursed Object: d Of Itself
+            Apply
+                Using: (x) -> ss
+            Map Each
+                Using: (p) -> at(d, prow(p), pcol(p))
+            Filter
+                Using: (v) -> v >= 0
+            Min
+        Sum
+    Product
+    stdout
+Part "2":
+    Map Each
+        Lines
+        Convert To Grid
+        Cursed Tool: g Of Itself
+        Apply
+            Using: (x) -> g
+        Find Cells
+            Using: (x) -> x = "@"
+        Cursed Object: rs Of Itself
+        Apply
+            Using: (x) -> tuple(x, length(x))
+        Domain Expansion: Explore
+            Mode: Steps
+            Until: (x) -> item(x, 1) = 0 technically check to see if all robots are at base
+            Consider valid_move As (row, col) -> inbounds(g, row, col) and ikke at(g, row, col) = "#"
+            Consider convert_to_rc As (k) -> if k = "D" then tuple(0, 1) else
+                                                if k = "U" then tuple(0, -1) else
+                                                if k = "R" then tuple(1, 0) else tuple(-1, 0)
+            Apply
+                Using: (x) -> list(tuple(x, "D"), tuple(x, "U"), tuple(x, "R"), tuple(x, "L"))
+            Map Each technically we try each direction
+                Apply
+                    consider direction Of (x) -> convert_to_rc(item(x, 1))
+                    Apply
+                        Using: (x) -> item(item(x, 0), 0) technically grab the current positions of all of the robots
+                    Map Each technically for each robot try to make the move and stay still if invalid
+                        Using: (x) -> if valid_move(prow(x) + item(direction, 0), pcol(x) + item(direction, 1)) then point(prow(x) + item(direction, 0), pcol(x) + item(direction, 1)) else x
+                    Apply
+                        consider robots_left Of
+                            Map Each technically this is because we can't pack a map each into until clause, so we pack it into explore loop state instead
+                                Using: (p) -> if at(g, prow(p), pcol(p)) = "S" then 0 else 1
+                            Sum
+                        Using: (x) -> tuple(x, robots_left)
+
+    Product
+    stdout

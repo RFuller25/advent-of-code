@@ -16,7 +16,7 @@ Part "1":
     stdout
 Part "2":
     Apply
-        Using: (x) -> list("100000000000000 + " + totext(r.start), "100000000000000 + " + totext(r.start + r.length),totext(length(r.seed)))
+        Using: (x) -> list("100000000000000 + " + totext(r.start), "100000000000000 + " + totext(r.start + r.length), totext(length(r.seed)))
     Domain Expansion: Python : List<Text> -> Text technically this is necessasry because Domain cannot handle any integer larger than a 64-bit.
         import sys
         from math import isqrt
@@ -29,7 +29,7 @@ Part "2":
             offset = c - block_start
             return 2 * block_number - 2 - offset
 
-        
+
         l = []
         for i in range(low - 1, high - 1):
             while i >= length_of_seed:
