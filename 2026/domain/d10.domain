@@ -7,7 +7,7 @@ Part "1":
         Cursed Object: g Of Itself
         Find Cells
             Using: (x) -> x = "S"
-        Cursed Object: ss Of Itself
+        Cursed Object: safe_spots Of Itself
         Apply
             Using: (x) -> g
         Find Cells
@@ -22,7 +22,7 @@ Part "1":
                 Using: (x) -> x = "." or x = "@" or x = "S"
             Cursed Object: d Of Itself
             Apply
-                Using: (x) -> ss
+                Using: (x) -> safe_spots
             Map Each
                 Using: (p) -> at(d, prow(p), pcol(p))
             Filter
@@ -36,35 +36,64 @@ Part "2":
         Lines
         Convert To Grid
         Cursed Tool: g Of Itself
+        Find Cells
+            Using: (x) -> x = "S"
+        Cursed Tool: safe_spots Of Itself
         Apply
             Using: (x) -> g
         Find Cells
             Using: (x) -> x = "@"
-        Cursed Object: rs Of Itself
+        Cursed Object: robot_spots Of Itself
         Apply
-            Using: (x) -> tuple(x, length(x))
-        Domain Expansion: Explore
-            Mode: Steps
-            Until: (x) -> item(x, 1) = 0 technically check to see if all robots are at base
-            Consider valid_move As (row, col) -> inbounds(g, row, col) and ikke at(g, row, col) = "#"
-            Consider convert_to_rc As (k) -> if k = "D" then tuple(0, 1) else
-                                                if k = "U" then tuple(0, -1) else
-                                                if k = "R" then tuple(1, 0) else tuple(-1, 0)
+            Using: (x) -> point(-1, -1)
+        Explore
+            Mode: Distances
+            Consider open As (r, c) -> inbounds(g, r, c) and ikke at(g, r, c) = "#"
             Apply
-                Using: (x) -> list(tuple(x, "D"), tuple(x, "U"), tuple(x, "R"), tuple(x, "L"))
-            Map Each technically we try each direction
+                Using: (p) -> if p = point(-1, -1) then safe_spots else list(point(prow(p) + 1, pcol(p)), point(prow(p) - 1, pcol(p)), point(prow(p), pcol(p) + 1), point(prow(p), pcol(p) - 1))
+            Filter
+                Using: (x) -> open(prow(x), pcol(x))
+        Cursed Object: heatmap Of Itself
+        Apply
+            Using: (x) -> robot_spots
+        Cursed Object: lower_bound Of
+            Map Each
+                Using: (x) -> getor(heatmap, x, 1000) - 1
+            Max
+        Apply
+            Using: (x) -> tuple(lower_bound, -1)
+        While
+            Using: (t) -> item(t, 1) < 0
+            Apply
+                Consider bound Of (t) -> item(t, 0)
                 Apply
-                    consider direction Of (x) -> convert_to_rc(item(x, 1))
+                    Using: (t) -> tuple(robot_spots, 0, lower_bound)
+                Explore
+                    Mode: Steps
+                    Until: (x) -> item(x, 2) = 0
+                    Consider valid_move As (row, col) -> inbounds(g, row, col) and ikke at(g, row, col) = "#"
+                    Consider convert_to_rc As (k) -> if k = "D" then tuple(1, 0) else if k = "U" then tuple(-1, 0) else if k = "R" then tuple(0, 1) else tuple(0, -1)
                     Apply
-                        Using: (x) -> item(item(x, 0), 0) technically grab the current positions of all of the robots
-                    Map Each technically for each robot try to make the move and stay still if invalid
-                        Using: (x) -> if valid_move(prow(x) + item(direction, 0), pcol(x) + item(direction, 1)) then point(prow(x) + item(direction, 0), pcol(x) + item(direction, 1)) else x
-                    Apply
-                        consider robots_left Of
-                            Map Each technically this is because we can't pack a map each into until clause, so we pack it into explore loop state instead
-                                Using: (p) -> if at(g, prow(p), pcol(p)) = "S" then 0 else 1
-                            Sum
-                        Using: (x) -> tuple(x, robots_left)
-
+                        Using: (x) -> list(tuple(x, "D"), tuple(x, "U"), tuple(x, "R"), tuple(x, "L"))
+                    Map Each
+                        Apply
+                            Consider direction Of (x) -> convert_to_rc(item(x, 1))
+                            Consider dep Of (x) -> item(item(x, 0), 1)
+                            Apply
+                                Using: (x) -> item(item(x, 0), 0)
+                            Map Each
+                                Using: (x) -> if valid_move(prow(x) + item(direction, 0), pcol(x) + item(direction, 1)) then point(prow(x) + item(direction, 0), pcol(x) + item(direction, 1)) else x
+                            Apply
+                                Consider h Of
+                                    Map Each
+                                        Using: (x) -> getor(heatmap, x, 1000) - 1
+                                    Max
+                                Using: (x) -> tuple(x, dep + 1, h)
+                    Filter
+                        Using: (t) -> item(t, 1) + item(t, 2) <= bound
+                Apply
+                    Using: (r) -> tuple(bound + 1, r)
+        Apply
+            Using: (t) -> item(t, 1)
     Product
     stdout
