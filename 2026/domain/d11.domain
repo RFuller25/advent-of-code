@@ -1,0 +1,37 @@
+i11
+Lines
+Match Pattern
+    Mode: Each
+    Using: "acc = {a:word} {op:word} {b:word}[? if {cond_a:word} {cond_op:word} {cond_b:word}]"
+Part "1":
+    Fold
+        Seed: 2026
+        Consider Get_Val As (acc, x) -> if x = "acc" then acc else toint(x)
+        Consider Do_NonCond_Op As (acc, x) -> if x.op = "+" then Get_Val(acc, x.a) + Get_Val(acc, x.b) else Get_Val(acc, x.a) - Get_Val(acc, x.b)
+        Consider Do_Cond_Op As (acc, x) -> if x.cond_a = "" then 1 = 1 else if x.cond_op = "<" then acc < toint(x.cond_b) else acc > toint(x.cond_b)
+        Using: (acc, x) -> if Do_Cond_Op(acc, x) then Do_NonCond_Op(acc, x) else acc
+    stdout
+Part "2":
+    Reverse
+    Cursed Object: records Of Itself
+    Apply
+        Using: (x) -> list(2026)
+    Cursed Object: candidates Of Itself
+    Cursed Object: IofR As 0
+    While 
+        Using: (x) -> IofR < length(records)
+        Map Each
+            Apply
+                Consider r Of (x) -> item(records, IofR)
+                Consider Get_Val As (acc, x) -> if x = "acc" then acc else toint(x)
+                Consider Do_NonCond_Op As (acc, x) -> if x.op = "+" then Get_Val(acc, x.a) + Get_Val(acc, x.b) else Get_Val(acc, x.a) - Get_Val(acc, x.b)
+                Consider Do_Cond_Op As (acc, x) -> if x.cond_a = "" then 1 = 1 else if x.cond_op = "<" then acc < toint(x.cond_b) else acc > toint(x.cond_b)
+                Consider Prev As (acc, x) -> if x.op = "+" then acc - toint(x.b) else toint(x.a) - acc            
+                Using: (acc) -> consider x as r in consider prev as Prev(acc, x) in 
+                        concat( if Do_Cond_Op(prev, x) then list(prev) else emptylist(0), if (ikke x.cond_a = "") and ikke Do_Cond_Op(acc, x) then list(acc) else emptylist(0))
+        Flatten
+        Unique
+        Apply
+            Using: (x) -> x also IofR := IofR + 1
+    Count
+    stdout
