@@ -1,0 +1,113 @@
+i12
+Split "\n\n\n"
+Map Each
+    Split "\n\n"
+    Apply
+        Consider n Of (x) -> replace(replace(item(x, 0), "Room \"", ""), "\":", "")
+        Consider rm Of
+            Apply
+                Using: (x) -> item(x, 1)
+            Lines
+            Convert To Grid
+        Consider mm Of
+            Apply
+                Using: (x) -> item(x, 2)
+            Lines
+            Convert To Grid
+        Consider lr_solve_t Of
+            Apply
+                Using: (x) -> mm
+            BFS
+                Row: (x) -> (rows(x) / 2)
+                Col: (x) -> 0
+                Using: (x) -> x = "."
+            Apply
+                Using: (x) -> at(x, (rows(x) / 2),  (cols(x) - 1))
+
+        Consider tb_solve_t Of
+            Apply
+                Using: (x) -> mm
+            BFS
+                Row: (x) -> 0
+                Col: (x) -> (cols(x) / 2)
+                Using: (x) -> x = "."
+            Apply
+                Using: (x) -> at(x, (rows(x) - 1),  (cols(x) / 2))
+
+        Consider tr_solve_t Of
+            Apply
+                Using: (x) -> mm
+            BFS
+                Row: (x) -> 0
+                Col: (x) -> (cols(x) / 2)
+                Using: (x) -> x = "."
+            Apply
+                Using: (x) -> at(x, (rows(x) / 2),  (cols(x) - 1))
+
+        Consider lb_solve_t Of
+            Apply
+                Using: (x) -> mm
+            BFS
+                Row: (x) -> (rows(x) / 2)
+                Col: (x) -> 0
+                Using: (x) -> x = "."
+            Apply
+                Using: (x) -> at(x, (rows(x) - 1),  (cols(x) / 2))
+
+        Consider lt_solve_t Of
+            Apply
+                Using: (x) -> mm
+            BFS
+                Row: (x) -> (rows(x) / 2)
+                Col: (x) -> 0
+                Using: (x) -> x = "."
+            Apply
+                Using: (x) -> at(x, 0,  (cols(x) / 2))
+
+        Consider br_solve_t Of
+            Apply
+                Using: (x) -> mm
+            BFS
+                Row: (x) -> (rows(x) - 1)
+                Col: (x) -> (cols(x) / 2)
+                Using: (x) -> x = "."
+            Apply
+                Using: (x) -> at(x, (rows(x) / 2),  (cols(x) - 1))
+
+        Consider options Of (x) -> {lr: if lr_solve_t > 0 then 1 else 0, tb: if tb_solve_t > 0 then 1 else 0, tr: if tr_solve_t > 0 then 1 else 0, lb: if lb_solve_t > 0 then 1 else 0, lt: if lt_solve_t > 0 then 1 else 0, br: if br_solve_t > 0 then 1 else 0}
+
+        Using: (x) -> {name: n, recursive_mode: rm, mundane_mode: mm, lr_solve_time: lr_solve_t, tb_solve_time: tb_solve_t, tr_solve_time: tr_solve_t, lb_solve_time: lb_solve_t, lt_solve_time: lt_solve_t, br_solve_time: br_solve_t, options: options}
+
+Cursed Object: library Of Itself
+
+Find
+    Using: (x) -> x.name = "T"
+
+Apply
+    Using: (x) -> x.recursive_mode
+
+Repeat 4
+    Convert To Rows
+    Map Each
+        Map Each
+            Apply
+                Consider Current Of Itself
+                Apply
+                    Using: (x) -> library
+                Find
+                    Using: (x) -> x.name = Current
+                Apply
+                    Using: (x) -> x.recursive_mode
+                Convert To Rows
+    Map Each
+        Transpose
+        Map Each
+            Flatten
+    Flatten
+    Convert To Grid
+
+Cursed Object: grph Of (x) -> emptygraph(1)
+
+
+
+stdout
